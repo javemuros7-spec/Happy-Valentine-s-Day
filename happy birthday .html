@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 600px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .command { color: #00ff00; } /* Ginawa nating green yung '>' parang terminal talaga */
+
+        #cake-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 2s;
+        }
+
+        .cake {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake:hover { transform: scale(1.1); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background-color: #fff;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="typed-content"></div>
+        <span id="cursor" class="cursor"></span>
+    </div>
+
+    <div id="cake-container">
+        <div class="cake" onclick="blowCandle()">🎂</div>
+        <h1 id="wish-text">Happy Birthday! ✨</h1>
+        <p id="instruction">Click the cake to blow the candle!</p>
+    </div>
+
+    <script>
+        const typedContent = document.getElementById('typed-content');
+        const cursor = document.getElementById('cursor');
+        const cakeContainer = document.getElementById('cake-container');
+
+        // Eto yung mga lines na ita-type letter by letter
+        const lines = [
+            "> hii angeee...",
+            "> today is your birthday...",
+            "> so i made you this program, i hope you like it and dont forget to smile and be happy always heheeee!!!...",
+            "٩(◕‿◕)۶ ٩(◕‿◕)۶ ٩(◕‿◕)۶"
+        ];
+
+        async function typeEffect(text) {
+            return new Promise((resolve) => {
+                let i = 0;
+                const lineDiv = document.createElement('div');
+                lineDiv.style.marginBottom = "10px";
+                typedContent.appendChild(lineDiv);
+
+                function typing() {
+                    if (i < text.length) {
+                        lineDiv.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(typing, 100); 
+                    } else {
+                        resolve();
+                    }
+                }
+                typing();
+            });
+        }
+
+        async function startSurprise() {
+            for (let line of lines) {
+                await typeEffect(line);
+                await new Promise(r => setTimeout(r, 800)); 
+            }
+
+            setTimeout(() => {
+                document.getElementById('terminal').style.display = 'none';
+                cakeContainer.style.display = 'block';
+            }, 1000);
+        }
+
+        function blowCandle() {
+            document.querySelector('.cake').innerHTML = "🍰";
+            document.getElementById('wish-text').innerText = "Make a wish! 💖";
+            document.getElementById('instruction').innerText = "Sent with love -jabeee.";
+            document.body.style.backgroundColor = "#1a1a1a";
+        }
+
+        window.onload = startSurprise;
+    </script>
+</body>
+</html>
